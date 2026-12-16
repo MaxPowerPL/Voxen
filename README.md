@@ -1,6 +1,6 @@
 <div align="center">
 
-  <img src="assets/images/logo.ico" alt="Voxen Logo" width="200" height="auto" />
+  <img src="assets/images/voxen-logo.svg" alt="Voxen Logo" width="200" height="auto" />
 
   # Voxen
 

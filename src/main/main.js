@@ -32,7 +32,7 @@ function createWindow() {
     frame: false,
     backgroundColor: "#0B0D12",
     title: "Voxen v0.2.0-alpha",
-    icon: path.join(rootDir, "assets/images/logo.ico"),
+    icon: path.join(rootDir, "assets/images/voxen-logo.ico"),
     webPreferences: {
       preload: path.join(rootDir, "src/preload/preload.js"),
       contextIsolation: true,
@@ -41,6 +41,18 @@ function createWindow() {
     }
   });
   Menu.setApplicationMenu(null);
+
+  mainWindow.webContents.on("before-input-event", (event, input) => {
+    if (input.type !== "keyDown" || app.isPackaged) return;
+
+    if (input.control && input.shift && input.key.toLowerCase() === "i") {
+      if (mainWindow && !mainWindow.isDestroyed()) {
+        mainWindow.webContents.toggleDevTools();
+      }
+      event.preventDefault();
+    }
+  });
+
   mainWindow.loadFile(path.join(rootDir, "src/renderer/index.html"));
   mainWindow.on("maximize", () => {
     if (mainWindow && !mainWindow.isDestroyed()) {

@@ -507,7 +507,6 @@ button:focus-visible, input:focus-visible, textarea:focus-visible {
 .server-icon.home {
   background: var(--bg-elevated);
   color: var(--text-primary);
-  padding: 6px;
 }
 .rail-item-wrap.active .server-icon.home,
 .server-icon.home:hover {
