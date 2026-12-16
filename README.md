@@ -4,22 +4,22 @@
 
   # Voxen
 
-  **Nowoczesny komunikator inspirowany Discordem zbudowany w Pythonie**
+  **Nowoczesny komunikator inspirowany Discordem zbudowany w Electron + Node.js**
   <br>
   *Szybka, elegancka komunikacja z interfejsem opartym na MVC*
 
   <p>
-    <a href="https://github.com/MaxPowerPL/Voxen/releases/tag/v0.1.9-alpha">
+    <a href="https://github.com/MaxPowerPL/Voxen/releases/tag/v0.2.0-alpha">
       <img src="https://img.shields.io/github/v/tag/MaxPowerPL/Voxen?label=VERSION&style=for-the-badge&color=238636" alt="Wersja" />
     </a>
     <a href="#">
       <img src="https://img.shields.io/badge/Status-Alpha-important?style=for-the-badge" alt="Status" />
     </a>
-    <a href="https://www.python.org/">
-      <img src="https://img.shields.io/badge/Python-3.10+-3776AB?style=for-the-badge&logo=python&logoColor=white" alt="Python" />
+    <a href="https://www.electronjs.org/">
+      <img src="https://img.shields.io/badge/Electron-33-47848F?style=for-the-badge&logo=electron&logoColor=white" alt="Electron" />
     </a>
-    <a href="https://customtkinter.tomschimansky.com/">
-      <img src="https://img.shields.io/badge/CustomTkinter-5.2.0-FF5722?style=for-the-badge&logo=python&logoColor=white" alt="CustomTkinter" />
+    <a href="https://nodejs.org/">
+      <img src="https://img.shields.io/badge/Node.js-22-339933?style=for-the-badge&logo=node.js&logoColor=white" alt="Node.js" />
     </a>
     <a href="https://github.com/MaxPowerPL/Voxen/stargazers">
       <img src="https://img.shields.io/github/stars/MaxPowerPL/Voxen?style=for-the-badge&color=yellow" alt="Stars" />
@@ -45,11 +45,11 @@
 
 ## 📖 O Projekcie
 
-Voxen to nowoczesny komunikator instant messaging stworzony w Pythonie, inspirowany estetyką i funkcjonalnością Discorda. Projekt powstał jako demonstracja zaawansowanych technik programowania GUI oraz implementacji wzorca architektonicznego Model-View-Controller (MVC) w aplikacjach desktopowych.
+Voxen to desktopowy komunikator instant messaging zbudowany na Electron + Node.js i inspirowany Discordem. Projekt korzysta z Chromium, Context Isolation, SQLite WAL oraz natywnego mock serwera WebSocket.
 
-Aplikacja wykorzystuje CustomTkinter do stworzenia eleganckiego, ciemnego interfejsu użytkownika z płynną animacją, dynamicznym skalowaniem obrazków oraz responsywnym layoutem przypominającym popularne komunikatory. Voxen obsługuje autentykację użytkowników z walidacją danych, zarządzanie kontaktami i serwerami, statusy online/offline oraz przygotowany jest pod rozbudowę o funkcje czatu w czasie rzeczywistym.
+Aplikacja wykorzystuje HTML/CSS i JavaScript w rendererze oraz Node.js w procesie głównym. Obsługuje 26 modułów funkcjonalnych, kompatybilne hasła scrypt, trwałą bazę SQLite i wbudowany WebSocket.
 
-### 🎯 Aktualna Wersja: `v0.1.9-alpha`
+### 🎯 Aktualna Wersja: `v0.2.0-alpha`
 Pierwsza publiczna wersja alfa zawiera kompletny system logowania z walidacją, główny interfejs z trzema kolumnami (serwery, kanały, czat), wsparcie dla statusów użytkownika oraz podstawową strukturę UI gotową pod implementację WebSocket dla komunikacji real-time. System jest w pełni funkcjonalny jako frontend z przykładowymi danymi.
 
 ---
@@ -66,12 +66,12 @@ Co już działa w tej wersji?
   - Trzy kolumny: Serwery (72px), kanały/konwersacje (240px), obszar czatu (elastyczny).
   - Okrągłe przyciski serwerów: Z emoji lub custom logo, dynamiczny hover effect.
   - Lista konwersacji: Z avatarami, statusami (online/idle/dnd/offline) i wskaźnikiem aktywności.
-- [x] **MVC Architecture**:
-  - Model (auth_model.py): Zarządzanie danymi użytkowników w JSON.
-  - View (login_view.py, app_view.py): Warstwa prezentacji z CustomTkinter.
-  - Controller (login_controller.py): Logika biznesowa i komunikacja między Model-View.
-- [ ] **Chat Real-Time** (W przygotowaniu):
-  - WebSocket connection: Integracja z serwerem do komunikacji w czasie rzeczywistym.
+- [x] **Electron Architecture**:
+  - Main Process: SQLite, security, IPC and WebSocket.
+  - Preload: Secure `contextBridge` API.
+  - Renderer: HTML/CSS/JavaScript Discord-inspired UI.
+- [x] **Chat Real-Time**:
+  - Embedded mock WebSocket server and reconnecting Node client.
 
 ---
 
@@ -81,10 +81,11 @@ Projekt został zbudowany przy użyciu:
 
 | Technologia | Opis |
 | :--- | :--- |
-| **Python 3.14+** | Główny język programowania, wykorzystujący nowoczesne funkcje typu hints i match-case. |
-| **CustomTkinter 5.2.0** | Framework GUI oparty na Tkinter z nowoczesnym, ciemnym designem i płynną animacją. |
-| **Pillow (PIL)** | Biblioteka do przetwarzania obrazów - skalowanie, maskowanie okrągłe, dynamic resize. |
-| **JSON** | Format przechowywania danych użytkowników (tymczasowa baza przed integracją z API). |
+| **Electron 33** | Desktop shell, BrowserWindow, IPC i natywne powiadomienia. |
+| **Node.js 22** | Proces główny, kontrolery, bezpieczeństwo i integracje. |
+| **better-sqlite3** | Kompatybilny silnik SQLite z obsługą WAL. |
+| **ws** | Wbudowany WebSocket server/client. |
+| **Sharp** | Generowanie miniatur obrazów i plików. |
 
 ---
 
@@ -93,8 +94,8 @@ Projekt został zbudowany przy użyciu:
 Aby uruchomić projekt na swoim komputerze, wykonaj następujące kroki:
 
 ### 1. Wymagania
-- Python 3.14 lub nowszy
-- pip (menedżer pakietów Python)
+- Node.js 22 lub nowszy
+- npm
 - System operacyjny: Windows, macOS lub Linux
 
 ### 2. Klonowanie repozytorium
@@ -105,31 +106,15 @@ cd Voxen
 
 ### 3. Konfiguracja środowiska
 
-**Windows:**
-```bash
-python -m venv venv
-venv\Scripts\activate
-```
-
-**macOS/Linux:**
-```bash
-python3 -m venv venv
-source venv/bin/activate
-```
-
 ### 4. Instalacja zależności
 ```bash
-pip install -r requirements.txt
-```
-
-**Alternatywnie (manualna instalacja):**
-```bash
-pip install customtkinter pillow
+npm install
+npm exec electron-rebuild -f -w better-sqlite3
 ```
 
 ### 5. Uruchomienie
 ```bash
-python main.py
+npm run start
 ```
 
 ### 6. Sterowanie
@@ -142,49 +127,45 @@ python main.py
 
 ## 📂 Struktura Projektu
 
-Projekt wykorzystuje wzorzec **MVC (Model-View-Controller)** z wyraźnym podziałem odpowiedzialności między warstwy:
-
 ```text
 📦 Voxen
 ┣ 📂 assets/
 ┃ ┣ 📂 images/
 ┃ ┃ ┣ 🖼️ logo.ico                # Ikona aplikacji (Windows taskbar)
 ┃ ┃ ┗ 🖼️ login_background.png    # Tło ekranu logowania
-┣ 📂 controllers/
-┃ ┗ 📜 login_controller.py       # Logika logowania (MVC Controller)
-┣ 📂 models/
-┃ ┗ 📜 auth_model.py             # Zarządzanie danymi użytkowników (MVC Model)
-┣ 📂 views/
-┃ ┣ 📜 login_view.py             # Ekran logowania (MVC View)
-┃ ┗ 📜 app_view.py               # Główny ekran aplikacji (MVC View)
-┣ 📜 main.py                     # Punkt wejścia - inicjalizacja aplikacji
-┣ 📜 utils.py                    # Kolory, fonty, konfiguracja
-┣ 📜 users.json                  # Baza użytkowników (generowana automatycznie)
-┣ 📜 requirements.txt            # Zależności Python
+┣ 📂 src/
+┃ ┣ 📂 main/
+┃ ┃ ┣ 📜 main.js                 # Electron main process
+┃ ┃ ┣ 📂 database/               # SQLite WAL engine
+┃ ┃ ┣ 📂 controllers/            # Auth/App IPC controllers
+┃ ┃ ┣ 📂 network/                # WebSocket client/mock server
+┃ ┃ ┣ 📂 security/               # scrypt and session compatibility
+┃ ┃ ┣ 📂 storage/                # Attachments and thumbnails
+┃ ┃ ┗ 📂 notifications/          # Electron notifications
+┃ ┣ 📂 preload/
+┃ ┃ ┗ 📜 preload.js              # Secure contextBridge
+┃ ┗ 📂 renderer/
+┃   ┣ 📜 index.html
+┃   ┣ 📜 app.js
+┃   ┗ 📜 styles.css
+┣ 📂 tests/
+┃ ┗ 📜 core.test.js              # 26-module Node regression suite
+┣ 📜 package.json
+┣ 📜 package-lock.json
+┣ 📜 voxen.db                    # Kompatybilna baza SQLite (preserved)
 ┣ 📜 LICENSE                     # Licencja Custom Proprietary
 ┗ 📜 README.md
 ```
 
 ### Opis głównych modułów:
+#### `src/main/`
+Electron Main: SQLite, scrypt, sesje, IPC, WebSocket, storage i powiadomienia.
 
-#### `controllers/`
-| Plik | Opis |
-|------|------|
-| `login_controller.py` | Obsługuje logikę logowania: walidację credentials, komunikację z modelem, przełączanie widoków. |
+#### `src/preload/`
+Bezpieczny `contextBridge` wystawia `window.voxenAPI` do rendereru.
 
-#### `models/`
-| Plik | Opis |
-|------|------|
-| `auth_model.py` | Zarządza danymi użytkowników w JSON: ładowanie, zapis, walidacja email/hasło, update last login. |
-
-#### `views/`
-| Plik | Opis |
-|------|------|
-| `login_view.py` | Interfejs ekranu logowania: formularz z email/hasło, dynamiczne tło, komunikaty błędów. |
-| `app_view.py` | Główny ekran: 3 kolumny (serwery, kanały, czat), scrollable listy, user panel, status indicators. |
-
-#### `utils.py`
-Zawiera klasę `Colors` (paleta Discord-like), `Fonts` (Segoe UI typography), `Dimensions` (rozmiary UI), `Config` (ustawienia aplikacji).
+#### `src/renderer/`
+HTML/CSS/JavaScript: login, serwery, kanały, czat, wirtualny feed i moduły modalne.
 
 ---
 
@@ -209,16 +190,16 @@ Voxen wykorzystuje spójny system designu inspirowany Discordem:
 Plany rozwoju projektu:
 
 ### Faza 1: Foundation (Ukończone ✅)
-- [x] Implementacja wzorca MVC
+- [x] Migracja do Electron + Node.js
 - [x] System logowania z walidacją
 - [x] Discord-like UI (3 kolumny, scrollable listy)
 - [x] Responsywny layout z grid system
 
-### Faza 2: Backend & Real-Time (W toku 🔧)
-- [ ] WebSocket server (Python/FastAPI lub Node.js)
-- [ ] Przesyłanie wiadomości w czasie rzeczywistym
-- [ ] Baza danych (PostgreSQL/MongoDB) zamiast JSON
-- [ ] Rejestracja użytkowników z hash hasła (bcrypt)
+### Faza 2: Backend & Real-Time (Ukończone ✅)
+- [x] Wbudowany WebSocket server i klient
+- [x] Przesyłanie wiadomości w czasie rzeczywistym
+- [x] Kompatybilna baza SQLite WAL
+- [x] Rejestracja użytkowników z hashem scrypt
 
 ### Faza 3: Advanced Features (Planowane 📅)
 - [ ] Tworzenie i zarządzanie serwerami
@@ -287,7 +268,7 @@ Zobacz pełne warunki prawne w pliku [LICENSE](LICENSE).
 
 ### ⭐ Jeśli podoba Ci się ten projekt, zostaw gwiazdkę na GitHubie! ⭐
 
-☕ Stworzono używając Python, CustomTkinter i miłości do cleancode.
+☕ Stworzono używając Electron, Node.js i miłości do clean code.
 <br>
 <sub>Projekt edukacyjny demonstrujący wzorzec MVC w aplikacjach desktopowych.</sub>
 <br>

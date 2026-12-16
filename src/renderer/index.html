@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Voxen</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <!-- ZONE 1: Integrated Custom Titlebar (36px) -->
+  <header class="titlebar" id="titlebar">
+    <div class="titlebar-left">
+      <div class="titlebar-brand">
+        <span class="titlebar-logo-mark" id="titlebar-mark">
+          <img src="../../assets/voxen-logo.svg" alt="Voxen">
+        </span>
+        <span>Voxen</span>
+      </div>
+      <div class="titlebar-nav" id="titlebar-nav" hidden>
+        <button class="titlebar-nav-btn" id="nav-back" title="Wstecz" disabled></button>
+        <button class="titlebar-nav-btn" id="nav-forward" title="Dalej" disabled></button>
+      </div>
+      <div class="titlebar-breadcrumb" id="titlebar-breadcrumb">
+        <span class="sep">•</span>
+        <span class="current">Logowanie</span>
+      </div>
+    </div>
+    <div class="titlebar-controls">
+      <button class="win-btn" id="win-min" title="Minimalizuj"></button>
+      <button class="win-btn" id="win-max" title="Maksymalizuj"></button>
+      <button class="win-btn close" id="win-close" title="Zamknij"></button>
+    </div>
+  </header>
+
+  <!-- LOGIN / REGISTER VIEW -->
+  <div id="login-view" class="login-view">
+    <div class="login-card">
+      <div class="login-logo-wrap" id="login-logo-mark">
+        <img src="../../assets/voxen-logo.svg" alt="Voxen">
+      </div>
+      <h1>Witamy ponownie</h1>
+      <p>Zaloguj się do swojego konta Voxen</p>
+      <div class="tabs">
+        <button id="login-tab" class="tab active" type="button">Logowanie</button>
+        <button id="register-tab" class="tab" type="button">Rejestracja</button>
+      </div>
+      <form id="login-form">
+        <label>Email
+          <input id="login-email" type="email" autocomplete="email" placeholder="twoj@email.com">
+        </label>
+        <label>Hasło
+          <input id="login-password" type="password" autocomplete="current-password" placeholder="••••••••">
+        </label>
+        <div id="login-error" class="form-error"></div>
+        <button class="primary-btn" type="submit">Zaloguj</button>
+      </form>
+      <form id="register-form" hidden>
+        <label>Nazwa użytkownika
+          <input id="register-username" autocomplete="username" placeholder="np. MaxPowerPL">
+        </label>
+        <label>Email
+          <input id="register-email" type="email" autocomplete="email" placeholder="twoj@email.com">
+        </label>
+        <label>Hasło
+          <input id="register-password" type="password" placeholder="Minimum 6 znaków">
+        </label>
+        <label>Powtórz hasło
+          <input id="register-confirm" type="password" placeholder="Powtórz hasło">
+        </label>
+        <div id="register-error" class="form-error"></div>
+        <button class="primary-btn" type="submit">Zarejestruj</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- MAIN 4-ZONE APP SHELL -->
+  <div id="app-view" class="app-view" hidden>
+    <!-- ZONE 2: Server / Workspace Rail (72px, vertical scroll only) -->
+    <aside class="server-rail" id="server-rail">
+      <div class="rail-item-wrap active" id="home-rail-wrap">
+        <span class="rail-pill"></span>
+        <button id="home-server" class="server-icon home" data-tooltip="Znajomi i wiadomości">
+          <img src="../../assets/voxen-logo.svg" alt="Voxen">
+        </button>
+      </div>
+      <div class="rail-divider"></div>
+      <div id="server-list" class="server-list"></div>
+      <div class="rail-divider"></div>
+      <div class="rail-item-wrap">
+        <span class="rail-pill"></span>
+        <button id="add-server-btn" class="server-icon add-server" data-tooltip="Dodaj lub utwórz serwer"></button>
+      </div>
+    </aside>
+
+    <!-- ZONE 3: Secondary Navigation Sidebar (260px) -->
+    <aside class="channel-sidebar">
+      <!-- Header -->
+      <div class="sidebar-header">
+        <button id="server-header-btn" class="server-title-btn">
+          <span id="server-name" class="server-title-text">Znajomi</span>
+        </button>
+        <button id="bookmark-panel" class="icon-square-btn" data-tooltip="Zakładki kanałów"></button>
+      </div>
+
+      <!-- DM Quick Search (DM mode) -->
+      <div id="dm-tools" class="dm-quick-search-wrap">
+        <button id="quick-switcher-btn" class="quick-switcher-btn" type="button">
+          <span>Znajdź lub rozpocznij rozmowę</span>
+          <span class="kbd-hint">Ctrl+K</span>
+        </button>
+      </div>
+
+      <!-- Server Channel Tools (Server mode) -->
+      <div id="channel-tools" class="channel-tools" hidden>
+        <div class="search-field">
+          <span id="channel-search-icon"></span>
+          <input id="channel-search" placeholder="Szukaj kanału" autocomplete="off">
+        </div>
+        <button id="channel-sort-btn" class="icon-square-btn" data-tooltip="Sortuj kanały"></button>
+        <button id="channel-fav-filter-btn" class="icon-square-btn" data-tooltip="Tylko ulubione (★)"></button>
+      </div>
+
+      <!-- Lists -->
+      <div id="channel-list" class="channel-list" hidden></div>
+      <div id="dm-list" class="dm-list"></div>
+
+      <!-- Voice Status Dock -->
+      <div id="voice-status" class="voice-status" hidden></div>
+
+      <!-- Bottom User Dock -->
+      <div class="user-panel">
+        <button id="user-dock-profile-btn" class="user-dock-trigger" type="button">
+          <div class="avatar-wrap">
+            <div class="avatar-circle" id="bottom-avatar">U</div>
+            <span class="status-ring online" id="bottom-status-ring"></span>
+          </div>
+          <div class="user-info">
+            <strong id="bottom-username">User</strong>
+            <span id="bottom-status">Online</span>
+          </div>
+        </button>
+        <div class="user-dock-actions">
+          <button id="dock-mic-btn" class="dock-btn" data-tooltip="Wycisz mikrofon"></button>
+          <button id="dock-deafen-btn" class="dock-btn" data-tooltip="Wycisz dźwięk"></button>
+          <button id="settings-button" class="dock-btn" data-tooltip="Ustawienia i status"></button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- ZONE 4: Main Workspace + Right Drawers -->
+    <div class="workspace-area">
+      <main class="chat-column">
+        <header class="chat-header">
+          <div class="chat-header-left">
+            <span id="chat-title-icon" class="chat-title-icon"></span>
+            <div id="chat-title" class="chat-title">Wybierz konwersację</div>
+            <div id="chat-topic" class="chat-topic" hidden></div>
+          </div>
+          <div class="chat-header-actions" id="chat-header-actions">
+            <div class="header-search" id="header-search-wrap">
+              <span id="history-search-icon"></span>
+              <input id="history-search" placeholder="Szukaj historii" autocomplete="off">
+            </div>
+            <button id="pinned-button" class="header-icon-btn" data-tooltip="Przypięte wiadomości"></button>
+            <button id="bookmarks-header-button" class="header-icon-btn" data-tooltip="Zakładki kanałów"></button>
+            <button id="analytics-button" class="header-icon-btn" data-visibility="server-owner" data-tooltip="Analityka serwera" hidden></button>
+            <button id="roles-button" class="header-icon-btn" data-visibility="server-owner" data-tooltip="Role i kolory" hidden></button>
+            <button id="activity-button" class="header-icon-btn" data-visibility="server-owner" data-tooltip="Historia aktywności" hidden></button>
+            <button id="members-button" class="header-icon-btn" data-visibility="server-owner" data-tooltip="Zarządzaj członkami" hidden></button>
+            <button id="toggle-members-drawer" class="header-icon-btn" data-visibility="server-member" data-tooltip="Pokaż / ukryj listę członków" hidden></button>
+          </div>
+        </header>
+
+        <!-- Friends Dashboard View (when Znajomi tab is active) -->
+        <section id="friends-view" class="friends-view" hidden>
+          <div class="friends-toolbar">
+            <div class="friends-filters">
+              <button class="filter-pill active" data-friend-filter="online">Dostępni</button>
+              <button class="filter-pill" data-friend-filter="all">Wszystkie</button>
+              <button class="filter-pill" data-friend-filter="pending">Oczekujące</button>
+              <button id="add-friend-btn" class="add-friend-cta" type="button">Dodaj znajomego</button>
+            </div>
+            <div class="search-field" style="max-width:240px;">
+              <span id="friends-search-icon"></span>
+              <input id="friends-search" placeholder="Szukaj znajomego..." autocomplete="off">
+            </div>
+          </div>
+          <div id="friends-list" class="friends-list"></div>
+        </section>
+
+        <!-- Message Feed -->
+        <section id="message-scroll" class="message-scroll">
+          <div id="chat-welcome" class="chat-welcome"></div>
+          <div id="message-pool" class="message-pool"></div>
+        </section>
+
+        <!-- Composer -->
+        <footer class="composer" id="composer">
+          <div id="reply-context" class="reply-context" hidden></div>
+          <div class="composer-row">
+            <button id="attach-button" class="composer-btn" data-tooltip="Dodaj załącznik" type="button"></button>
+            <textarea id="message-input" rows="1" placeholder="Napisz wiadomość..."></textarea>
+            <button id="emoji-button" class="composer-btn" data-tooltip="Wybierz emoji" type="button"></button>
+            <button id="send-button" class="composer-btn send-btn" data-tooltip="Wyślij (Enter)" type="button"></button>
+          </div>
+          <div id="typing-indicator"></div>
+        </footer>
+      </main>
+
+      <!-- Right Member Sidebar (240px, collapsible in server view) -->
+      <aside id="member-sidebar" class="member-sidebar" hidden></aside>
+
+      <!-- Right Thread Side Panel (340px, collapsible) -->
+      <aside id="thread-drawer" class="thread-drawer" hidden>
+        <div class="drawer-header">
+          <span style="display:flex;align-items:center;gap:8px;" id="thread-drawer-title">Wątek</span>
+          <button id="thread-close-btn" class="modal-close" type="button"></button>
+        </div>
+        <div id="thread-drawer-body" class="drawer-body"></div>
+        <div class="drawer-footer">
+          <div class="composer-row">
+            <input id="thread-reply-input" class="vx-input" style="flex:1;border:0;background:transparent;" placeholder="Odpowiedz w wątku...">
+            <button id="thread-reply-send" class="composer-btn send-btn" type="button"></button>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <!-- MODAL BACKDROP -->
+  <div id="modal-backdrop" class="modal-backdrop" hidden>
+    <div id="modal" class="modal" role="dialog" aria-modal="true">
+      <div class="modal-header">
+        <h2 id="modal-title"></h2>
+        <button id="modal-close" class="modal-close" type="button"></button>
+      </div>
+      <div id="modal-content" class="modal-body"></div>
+    </div>
+  </div>
+
+  <!-- OVERLAYS: Popovers, Context Menus, Lightbox, Tooltip -->
+  <div id="overlay-root"></div>
+  <div id="lightbox-backdrop" class="lightbox-backdrop" hidden>
+    <div class="lightbox-inner">
+      <img id="lightbox-img" src="" alt="">
+      <div style="display:flex;gap:10px;align-items:center;">
+        <span id="lightbox-caption" style="color:var(--text-secondary);font-size:13px;"></span>
+        <button id="lightbox-open-btn" class="btn btn-secondary" type="button">Otwórz w systemie</button>
+        <button id="lightbox-close-btn" class="btn btn-primary" type="button">Zamknij</button>
+      </div>
+    </div>
+  </div>
+  <div id="vx-tooltip" class="vx-tooltip" hidden></div>
+
+  <script src="./icons.js"></script>
+  <script src="./overlays.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
